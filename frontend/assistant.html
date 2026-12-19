@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BEDROCK AI — Project-aware built-environment assistant</title>
+<meta name="description" content="BEDROCK AI: ask about land, designs, estimates, materials, suppliers, professionals and next steps. Clearly labelled AI answers, database facts, calculated estimates and assumptions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/platform.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-wrap">
+    <a class="logo" href="landing.html">BEDROCK<span>AI</span></a>
+    <nav class="top-links" aria-label="BEDROCK modules">
+      <a href="index.html">Architect</a>
+      <a href="listings.html">Land</a>
+      <a href="supply.html">Supply</a>
+      <a href="estimate.html">Estimate</a>
+      <a href="professionals.html">Professionals</a>
+      <a href="assistant.html" aria-current="page">AI</a>
+    </nav>
+  </div>
+  <div id="account" class="account-links"></div>
+</header>
+<main class="wrap">
+  <div class="assistant-grid">
+    <aside class="card side-sticky">
+      <h2>Ask BEDROCK</h2>
+      <p class="mut">A shared intelligence layer for your project. Ask about land, designs, estimates, materials, suppliers, professionals, progress and maintenance.</p>
+      <div id="provider-status" class="note-box" aria-live="polite">Checking AI provider…</div>
+      <label class="field" for="project">Project context
+        <select id="project" aria-label="Project context"><option value="">No project (general questions)</option></select>
+      </label>
+      <p class="mut" id="project-hint">Sign in to use a saved project, design, estimate and materials list as context.</p>
+      <label class="field" for="listing">Land listing ID (optional)
+        <input id="listing" type="number" min="1" placeholder="e.g. 3">
+      </label>
+      <h3>Conversations</h3>
+      <div id="conversations" class="conv-list"></div>
+      <div class="actions">
+        <button id="new-chat" class="btn ghost small" type="button">New conversation</button>
+      </div>
+    </aside>
+
+    <section aria-label="Conversation">
+      <div id="messages" class="messages">
+        <div class="card">
+          <h3>How this works</h3>
+          <p>Every answer is labelled with its mode: either an <b>external AI provider</b> (if BEDROCK has one configured) or the <b>built-in rule-based engine in DEMO MODE</b>. A rule-based answer is never shown as an AI language-model answer.</p>
+          <p class="mut">Facts, products, prices, land records and totals come from BEDROCK database records and documented formulas. The assistant will not invent ownership, zoning approval, supplier stock, market prices, qualifications or engineering approvals.</p>
+        </div>
+      </div>
+
+      <form id="ask-form" class="card composer">
+        <label class="field" for="question">Your question
+          <textarea id="question" required placeholder="e.g. Why is my project exceeding its budget?"></textarea>
+        </label>
+        <label class="field ai-consent" for="external-ai-consent">
+          <input id="external-ai-consent" type="checkbox">
+          <span><b>Allow external AI for this question (optional)</b><br><small class="mut">If checked, BEDROCK sends your question and selected project/listing context to the AI provider configured by BEDROCK. The provider may process it outside Zimbabwe. Leave unchecked to use BEDROCK's built-in rule-based mode. Do not include passwords, identity numbers, bank details or confidential documents.</small></span>
+        </label>
+        <div id="examples" class="chips" aria-label="Example questions"></div>
+        <div class="actions">
+          <button id="ask-btn" class="btn primary" type="submit">Ask BEDROCK</button>
+          <span id="ask-status" class="mut" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div class="card tight">
+        <h3>Source labels used in answers</h3>
+        <p class="mut small">AI-generated suggestions are ideas from a language model and can be wrong. Verified database information is a recorded BEDROCK record with its own verification status. Calculated estimates come from documented formulas and are preliminary. External information is general knowledge not checked by BEDROCK. Unverified assumptions are defaults or general guidance not confirmed for your situation.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="foot">BEDROCK AI is an assistant, not an engineer, lawyer, valuer or quantity surveyor. Designs and estimates are preliminary. Verify before you commit money.</footer>
+<script src="config.js"></script>
+<script type="module" src="js/assistant/assistant-page.js"></script>
+</body>
+</html>

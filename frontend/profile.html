@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>My profile · BEDROCK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="assets/bedrock-theme.css"></head><body>
+<header class="bar"><a class="logo" href="landing.html">BEDROCK<i>.</i></a>
+<nav aria-label="Account" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><a href="dashboards.html">Dashboard</a><a href="profile.html" aria-current="page"><b>My profile</b></a><a href="settings.html">Settings</a><a href="#" id="out">Sign out</a></nav></header>
+<main class="wrap"><div id="banner" class="banner" role="alert"></div>
+<div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap" id="head"></div>
+<form id="pf" class="card" novalidate><h2>Personal details</h2>
+ <div class="row"><div class="field"><label for="first_name">First name</label><input id="first_name" autocomplete="given-name"><div class="err" id="first_name-err" role="alert"></div></div>
+  <div class="field"><label for="last_name">Last name</label><input id="last_name" autocomplete="family-name"><div class="err" id="last_name-err" role="alert"></div></div></div>
+ <div class="row"><div class="field"><label for="display_name">Display name</label><input id="display_name" maxlength="80"><div class="hint">Shown to other people.</div><div class="err" id="display_name-err" role="alert"></div></div>
+  <div class="field"><label for="username">Username</label><input id="username" autocapitalize="none" spellcheck="false"><div class="err" id="username-err" role="alert"></div></div></div>
+ <div class="row"><div class="field"><label for="email">Email</label><input id="email" readonly aria-describedby="email-hint"><div class="hint" id="email-hint">Change it in <a href="settings.html#account">Settings, Account</a>.</div></div>
+  <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel"><div class="err" id="phone-err" role="alert"></div></div></div>
+ <div class="row3"><div class="field"><label for="country">Country</label><select id="country"></select><div class="err" id="country-err" role="alert"></div></div>
+  <div class="field"><label for="province">Province</label><select id="province"></select><div class="err" id="province-err" role="alert"></div></div>
+  <div class="field"><label for="city">City or town</label><input id="city" autocomplete="address-level2"><div class="err" id="city-err" role="alert"></div></div></div>
+ <div class="field"><label for="bio">Biography</label><textarea id="bio" maxlength="600" placeholder="Tell people about yourself and what you are building or offering."></textarea><div class="hint" id="bio-count"></div><div class="err" id="bio-err" role="alert"></div></div>
+ <div class="field"><div class="lbl" id="cm-l">Preferred communication methods</div><div class="chips" id="comm_methods" role="group" aria-labelledby="cm-l"></div><div class="err" id="comm_methods-err" role="alert"></div></div>
+ <button class="btn primary" id="save" type="submit">Save changes</button></form>
+<div class="card"><h2>Account types</h2><div id="types"></div><p class="mut">Add or remove account types in <a href="settings.html#account">Settings, Account</a>. Choosing a professional type does not make you a verified professional.</p></div>
+<div id="pro" hidden></div></main>
+<script src="config.js"></script><script src="assets/bedrock-core.js"></script><script src="assets/bedrock-ui.js"></script><script src="assets/pro-widgets.js"></script><script src="assets/profile-pro.js"></script><script src="assets/profile.js"></script>
+</body></html>

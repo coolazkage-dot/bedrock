@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Sign in to BEDROCK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="assets/bedrock-theme.css"></head><body>
+<div class="auth">
+  <aside class="hero" aria-label="About BEDROCK">
+    <canvas id="bp" aria-hidden="true"></canvas>
+    <a class="logo" href="landing.html">BEDROCK<i>.</i></a>
+    <div><h1>Welcome back to site.</h1><p class="lead">Pick up your projects, quotations and listings where you left them.</p>
+      <ul class="pts"><li>Customer and professional workspaces on one account</li><li>Your details stay private until you choose to share them</li></ul></div>
+    <small>Zimbabwe first.</small>
+  </aside>
+  <main class="panel"><div class="in" style="max-width:440px">
+    <div id="signin">
+      <h1>Sign in</h1><p class="mut">New to BEDROCK? <a href="signup.html">Create an account</a></p>
+      <div id="banner" class="banner" role="alert"></div>
+      <form id="f" novalidate>
+        <div class="field"><label for="identifier">Email or username</label><input id="identifier" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required><div class="err" id="identifier-err" role="alert"></div></div>
+        <div class="field"><label for="password">Password</label><div class="pw"><input id="password" name="password" type="password" autocomplete="current-password" required></div><div class="err" id="password-err" role="alert"></div></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:var(--gap)">
+          <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input id="remember" type="checkbox" style="width:20px;height:20px"> Remember me</label>
+          <a href="#forgot" id="to-forgot">Forgot password?</a></div>
+        <button class="btn primary" id="go" type="submit" style="width:100%">Sign in</button>
+      </form>
+    </div>
+    <div id="forgot" hidden>
+      <h1>Reset your password</h1><p class="mut">Enter your email or username. If an account exists, a reset link is sent.</p>
+      <div id="fbanner" class="banner" role="alert"></div>
+      <form id="ff" novalidate><div class="field"><label for="fid">Email or username</label><input id="fid" autocapitalize="none" spellcheck="false" required><div class="err" id="fid-err" role="alert"></div></div>
+        <button class="btn primary" id="fgo" type="submit" style="width:100%">Send reset link</button></form>
+      <p><a href="#" id="to-signin">Back to sign in</a></p>
+    </div>
+  </div></main>
+</div>
+<script src="config.js"></script><script src="assets/bedrock-core.js"></script><script src="assets/bedrock-ui.js"></script><script src="assets/bedrock-blueprint.js"></script><script src="assets/login.js"></script>
+</body></html>

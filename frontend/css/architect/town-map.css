@@ -1,0 +1,16 @@
+/* The clickable town map. */
+#map svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pt {
+  cursor: pointer;
+}
+.pt:focus-visible .v {
+  stroke: var(--or);
+  stroke-width: 3;
+}
+.pt:focus {
+  outline: none;
+}

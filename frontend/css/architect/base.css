@@ -1,0 +1,57 @@
+/* Theme tokens (light and dark), reset and page background. */
+:root {
+  --bg: #f2f7fb;
+  --sf: #fff;
+  --ink: #0b2545;
+  --mut: #4f6477;
+  --ln: #c3d3e2;
+  --ac: #0b7f7a;
+  --acs: #dce9f7;
+  --wn: #8a5200;
+  --gold: #f5b82e;
+  --or: #e8751a;
+  --tq: #2ec4b6;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e171d;
+    --sf: #15222a;
+    --ink: #e6ecef;
+    --mut: #98a8b2;
+    --ln: #2b3c46;
+    --ac: #8eadff;
+    --acs: #1b2b4f;
+    --wn: #e8b04a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e171d;
+  --sf: #15222a;
+  --ink: #e6ecef;
+  --mut: #98a8b2;
+  --ln: #2b3c46;
+  --ac: #8eadff;
+  --acs: #1b2b4f;
+  --wn: #e8b04a;
+  color-scheme: dark;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.5 Archivo,
+    system-ui,
+    sans-serif;
+}

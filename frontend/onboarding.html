@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Set up your BEDROCK workspace</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="assets/bedrock-theme.css"></head><body>
+<header class="bar"><a class="logo" href="landing.html">BEDROCK<i>.</i></a><a href="#" id="skipall">Skip setup for now</a></header>
+<main class="wrap" style="max-width:720px">
+  <p class="mut" id="kicker"></p><ol class="steps" id="steps" aria-label="Setup progress"></ol>
+  <div id="banner" class="banner" role="alert"></div>
+  <form id="f" class="card" novalidate><h1 id="title" tabindex="-1"></h1><p class="mut" id="lead"></p><div id="fields"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:var(--gap)">
+      <button class="btn ghost" type="button" id="back">Back</button>
+      <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" id="skip">Skip this step</button><button class="btn primary" type="submit" id="next">Next</button></span></div></form>
+  <div id="end" class="card" hidden><h1>You are all set</h1><p id="end-p"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" href="dashboards.html">Go to my dashboard</a><a class="btn ghost" id="other" href="#" hidden></a><a class="btn ghost" href="profile.html">Complete my profile</a></div></div>
+</main>
+<script src="config.js"></script><script src="assets/bedrock-core.js"></script><script src="assets/bedrock-ui.js"></script><script src="assets/onboarding-steps.js"></script><script src="assets/onboarding.js"></script>
+</body></html>

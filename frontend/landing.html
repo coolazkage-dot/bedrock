@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BEDROCK</title>
+<meta name="claude:search" content="BEDROCK landing page. An animated architectural world where an empty plot of land is surveyed, drawn as a wireframe and built into a modern house, over a skyline and hills. Buttons preview customer, professional, architect studio and land backgrounds. Similar to a futuristic architecture visualisation studio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/landing/scene.css">
+<link rel="stylesheet" href="css/landing/hero.css">
+<link rel="stylesheet" href="css/landing/controls.css">
+<link rel="stylesheet" href="css/landing/login.css">
+</head>
+<body>
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="ov"></div>
+<main class="hero">
+  <div class="brand">BEDROCK</div>
+  <p class="tag">From the ground up. From imagination to reality.</p>
+  <p class="sup">Discover land. Design your vision. Connect with professionals. Build with intelligence.</p>
+  <div class="cta"><button class="b1" id="b1">EXPLORE BEDROCK</button><button class="b2" id="b2">ENTER PROFESSIONAL WORKSPACE</button></div>
+  <p class="hint">Tip: right-click the scene, or press and hold on a phone, for quick actions.</p>
+  <div id="go" hidden aria-live="polite"></div>
+  <div class="phase" aria-hidden="true"><span>Land</span><span>Design</span><span>Build</span><span>Home</span></div>
+</main>
+<div class="ctl" role="group" aria-label="Background preview"><span>Background:</span>
+<button data-th="home" class="on">Customer</button><button data-th="pro">Professional</button><button data-th="arch">Architect studio</button><button data-th="land">Land</button>
+<button id="pz" aria-pressed="false">Pause animation</button><button id="st" aria-expanded="false" aria-controls="pop">Scene settings</button></div>
+<div class="pop" id="pop" role="dialog" aria-label="Scene settings">
+  <label for="sp">Animation speed <span class="rv" id="spv"></span></label><input id="sp" type="range" min="25" max="200" value="100" data-tip="Slow the build down or speed it up">
+  <label for="td">Time of day <span class="rv" id="tdv"></span></label><input id="td" type="range" min="0" max="100" value="50" data-tip="Move the sun from sunrise to night">
+  <label for="sc">Build stage <span class="rv" id="scv"></span></label><input id="sc" type="range" min="0" max="100" value="0" data-tip="Drag to move the construction forward or back by hand">
+  <label>Auto-build loop <button class="sw" role="switch" aria-checked="true" id="s-auto" aria-label="Auto-build loop" data-tip="Turn off to hold the current stage"></button></label>
+  <label>Cursor glow <button class="sw" role="switch" aria-checked="true" id="s-glow" aria-label="Cursor glow" data-tip="Grid lines light up near your pointer"></button></label>
+  <label>Particles <button class="sw" role="switch" aria-checked="true" id="s-part" aria-label="Particles" data-tip="Tiny drifting lights"></button></label>
+  <label>Lit windows <button class="sw" role="switch" aria-checked="true" id="s-win" aria-label="Lit windows" data-tip="Twinkling windows in the skyline"></button></label>
+<button class="rs" id="rs">Reset scene settings</button></div>
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true"></div>
+<div class="cm" id="cm" role="menu" aria-label="Scene actions"></div>
+<div class="mag" id="lgw"><button class="su" id="su" data-tip="Create a BEDROCK account">SIGN UP</button><button class="lg" id="lg" data-tip="Log in to your BEDROCK account"><span>LOG IN</span></button></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <h2 id="dt">Log in to BEDROCK</h2>
+  <form id="lgf" novalidate>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="email">
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+    <div class="err" id="er" role="alert"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="b1" type="submit">Log in</button><button type="button" id="lgc">Cancel</button></div>
+    <p class="alt">New to BEDROCK? <button type="button" class="link" id="to-su">Create an account</button></p>
+  </form>
+  <form id="suf" novalidate hidden>
+    <label for="su-em">Email</label><input id="su-em" type="email" autocomplete="email">
+    <label for="su-pw">Password (at least 12 characters)</label><input id="su-pw" type="password" autocomplete="new-password">
+    <label for="su-pw2">Confirm password</label><input id="su-pw2" type="password" autocomplete="new-password">
+    <label for="su-type">I want to</label>
+    <select id="su-type">
+      <option value="customer">Find land, design or build a property</option>
+      <option value="professional">Work as a building, property or construction professional</option>
+    </select>
+    <div id="su-catbox" hidden>
+      <label for="su-cat">My profession</label>
+      <select id="su-cat"></select>
+    </div>
+    <div class="err" id="su-er" role="alert"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="b1" type="submit" id="su-go">Create account</button><button type="button" id="suc">Cancel</button></div>
+    <p class="alt">Already registered? <button type="button" class="link" id="to-lg">Log in</button></p>
+  </form>
+  <div id="lgr" hidden></div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+<script src="config.js"></script>
+<script type="module" src="js/landing-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BEDROCK Land — Zimbabwe land and property intelligence</title>
+<meta name="description" content="BEDROCK Land: search land and property in Zimbabwe by province, town, category, size, price, road access, water and electricity. Interactive OpenStreetMap map and a recorded verification workflow.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/platform.css">
+<style>
+  .land-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  #map { height: 520px; width: 100%; border-radius: 10px; border: 1px solid var(--ln); background: #dfe9f2; z-index: 1; }
+  .map-fallback { padding: 16px; color: var(--mut); }
+  .land-list { display: flex; flex-direction: column; gap: 10px; max-height: 520px; overflow-y: auto; padding-right: 2px; }
+  .land-card { background: var(--sf); border: 1px solid var(--ln); border-radius: 10px; padding: 12px 14px; cursor: pointer; }
+  .land-card.sel { border-color: var(--turq); box-shadow: 0 0 0 2px rgba(46, 196, 182, 0.25); }
+  .land-card h3 { margin: 4px 0 2px; font-size: 16px; }
+  .land-card .facts { font-size: 13px; color: var(--mut); }
+  .land-card .actions { margin-top: 6px; }
+  .land-card.big { cursor: default; max-height: none; }
+  .leaflet-popup-content { margin: 10px 12px; }
+  .pop h4 { margin: 0 0 4px; }
+  .pop .mut { font-size: 12px; }
+  .pop button { margin-top: 6px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  @media (max-width: 900px) { .land-grid { grid-template-columns: 1fr; } #map { height: 360px; } .land-list { max-height: none; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-wrap">
+    <a class="logo" href="landing.html">BEDROCK<span>LAND</span></a>
+    <nav class="top-links" aria-label="BEDROCK modules">
+      <a href="index.html">Architect</a>
+      <a href="listings.html" aria-current="page">Land</a>
+      <a href="supply.html">Supply</a>
+      <a href="estimate.html">Estimate</a>
+      <a href="professionals.html">Professionals</a>
+      <a href="assistant.html">AI</a>
+    </nav>
+  </div>
+  <div id="account" class="account-links"></div>
+</header>
+<main class="wrap">
+  <h2>BEDROCK Land Intelligence</h2>
+  <p class="mut" id="land-note">Search land and property across Zimbabwe. Map tiles come from OpenStreetMap. BEDROCK does not draw plot boundaries, invent roads or confirm ownership. A listing is shown as verified only when an administrator records what was checked, by whom, when and against which evidence, and only within that stated scope.</p>
+
+  <form id="filters" class="card form-grid" aria-label="Land search filters">
+    <label class="field" for="f-kind">Type<select id="f-kind"><option value="">Land and houses</option><option value="land">Land</option><option value="house">Houses</option></select></label>
+    <label class="field" for="f-province">Province<select id="f-province"><option value="">Any province</option></select></label>
+    <label class="field" for="f-town">Town<select id="f-town"><option value="">Any town</option></select></label>
+    <label class="field" for="f-category">Land category<select id="f-category"><option value="">Any category</option></select></label>
+    <label class="field" for="f-neigh">Neighbourhood / suburb<input id="f-neigh" type="search" placeholder="e.g. Avondale" maxlength="80"></label>
+    <label class="field" for="f-q">Keyword<input id="f-q" type="search" placeholder="Title or description" maxlength="80"></label>
+    <label class="field" for="f-minp">Min price<input id="f-minp" type="number" min="0" step="100" placeholder="Any"></label>
+    <label class="field" for="f-maxp">Max price<input id="f-maxp" type="number" min="0" step="100" placeholder="Any"></label>
+    <label class="field" for="f-mins">Min size (m²)<input id="f-mins" type="number" min="0" step="10" placeholder="Any"></label>
+    <label class="field" for="f-maxs">Max size (m²)<input id="f-maxs" type="number" min="0" step="10" placeholder="Any"></label>
+    <label class="field" for="f-road">Road access<select id="f-road"><option value="">Any</option></select></label>
+    <label class="field" for="f-water">Water<select id="f-water"><option value="">Any</option></select></label>
+    <label class="field" for="f-elec">Electricity<select id="f-elec"><option value="">Any</option></select></label>
+    <label class="check"><input id="f-verified" type="checkbox"> Verified listings only</label>
+    <div class="actions full">
+      <button class="btn primary" type="submit">Search</button>
+      <button class="btn ghost" type="button" id="f-clear">Clear filters</button>
+      <span id="status" class="mut" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <div class="land-grid">
+    <section aria-label="Map of listings">
+      <div id="map" role="region" aria-label="OpenStreetMap map of BEDROCK listings"></div>
+      <p class="mut small">Markers use the coordinates given by the seller or agent. They are approximate unless the listing says otherwise. Zoom in with the map controls. Map data © OpenStreetMap contributors.</p>
+    </section>
+    <section aria-label="Listing results">
+      <div id="list" class="land-list" aria-live="polite"></div>
+      <p class="mut small" id="list-note"></p>
+    </section>
+  </div>
+
+  <section id="detail" aria-live="polite"></section>
+
+  <details class="card" id="agent-box">
+    <summary><strong>Add a listing as an estate agent or administrator</strong></summary>
+    <p class="mut">A new listing starts as <b>submitted</b>. It stays hidden from public search until an administrator verifies it (or marks it as verified within a stated scope). The older public "add listing" path is kept at the bottom of this page. Demo data is labelled as DEMO DATA.</p>
+    <form id="agent-form" class="form-grid">
+      <label class="field" for="a-title">Title<input id="a-title" required minlength="3" maxlength="140" placeholder="e.g. 800 m² residential stand, Gweru"></label>
+      <label class="field" for="a-kind">Type<select id="a-kind"><option value="land">Land</option><option value="house">House</option></select></label>
+      <label class="field" for="a-category">Category<select id="a-category"></select></label>
+      <label class="field" for="a-town">Town<select id="a-town"></select></label>
+      <label class="field" for="a-neigh">Neighbourhood<input id="a-neigh" maxlength="80" placeholder="e.g. Mkoba"></label>
+      <label class="field" for="a-addr">Address / stand description<input id="a-addr" maxlength="200"></label>
+      <label class="field" for="a-lat">Latitude (negative, inside Zimbabwe)<input id="a-lat" type="number" step="0.0001" required></label>
+      <label class="field" for="a-lng">Longitude<input id="a-lng" type="number" step="0.0001" required></label>
+      <label class="field" for="a-price">Asking price<input id="a-price" type="number" min="1" step="1" required></label>
+      <label class="field" for="a-currency">Currency<select id="a-currency"><option value="USD">USD</option><option value="ZWG">ZWG</option></select></label>
+      <label class="field" for="a-size">Size (m²)<input id="a-size" type="number" min="1" step="1" required></label>
+      <label class="field" for="a-beds">Bedrooms (houses only)<input id="a-beds" type="number" min="0" max="30"></label>
+      <label class="field" for="a-contact">Contact details for buyers<input id="a-contact" required minlength="3" maxlength="120"></label>
+      <label class="field" for="a-seller">Seller or agent name<input id="a-seller" maxlength="120"></label>
+      <label class="field" for="a-sellertype">Seller type<select id="a-sellertype"><option value="agent">Agent</option><option value="owner">Owner</option><option value="developer">Developer</option><option value="other">Other</option></select></label>
+      <label class="field" for="a-road">Road access<select id="a-road"></select></label>
+      <label class="field" for="a-water">Water<select id="a-water"></select></label>
+      <label class="field" for="a-elec">Electricity<select id="a-elec"></select></label>
+      <label class="field" for="a-sewer">Sewer / drainage<select id="a-sewer"></select></label>
+      <label class="field" for="a-zoning">Zoning (if known)<input id="a-zoning" maxlength="120" placeholder="Source must be stated"></label>
+      <label class="field" for="a-zsrc">Zoning source<input id="a-zsrc" maxlength="200" placeholder="e.g. council zoning certificate reference"></label>
+      <label class="field" for="a-desc" style="grid-column:1/-1">Description<textarea id="a-desc" maxlength="2000"></textarea></label>
+      <label class="field" for="a-env" style="grid-column:1/-1">Drainage and environmental notes<textarea id="a-env" maxlength="1000"></textarea></label>
+      <div class="actions full"><button class="btn primary" type="submit">Create listing (submitted, not verified)</button><span id="a-msg" class="mut" role="status"></span></div>
+      <p class="mut small full">Coordinates are auto-filled from the approximate town centre. Change them to the real location. Never state legal ownership or planning approval unless you can give the evidence.</p>
+    </form>
+  </details>
+
+  <details class="card">
+    <summary><strong>Add a listing as a seller or agent (legacy signed-in form)</strong></summary>
+    <form id="seller-form" class="form-grid">
+      <label class="field" for="s-title">Title<input id="s-title" required minlength="3" maxlength="120"></label>
+      <label class="field" for="s-kind">Type<select id="s-kind"><option value="land">Land</option><option value="house">House</option></select></label>
+      <label class="field" for="s-town">Town<select id="s-town"></select></label>
+      <label class="field" for="s-price">Asking price (USD)<input id="s-price" type="number" min="1" required></label>
+      <label class="field" for="s-size">Size (m²)<input id="s-size" type="number" min="1" required></label>
+      <label class="field" for="s-contact">Contact<input id="s-contact" required minlength="3" maxlength="120"></label>
+      <label class="field" for="s-desc">Description<textarea id="s-desc" maxlength="2000"></textarea></label>
+      <div class="actions full"><button class="btn ghost" type="submit">Submit listing</button><span id="s-msg" class="mut" role="status"></span></div>
+      <p class="mut small full">Uses the same account roles as the agent form. Coordinates are set from the approximate town centre. The listing stays hidden until an administrator verifies it.</p>
+    </form>
+  </details>
+
+  <details class="card">
+    <summary><strong>Before you buy: due diligence checklist</strong></summary>
+    <ul class="small">
+      <li>Ask for the title deed or lease and check the seller's identity against it.</li>
+      <li>Ask a registered land surveyor to confirm beacons and stand dimensions.</li>
+      <li>Ask the local authority for zoning, rates clearance and approved stand layout.</li>
+      <li>Check water, sewer and electricity connection costs with the relevant authority.</li>
+      <li>Ask a lawyer to search for caveats, servitudes and outstanding rates.</li>
+      <li>Do not pay a deposit before independent legal checks are complete.</li>
+    </ul>
+    <p class="mut small">BEDROCK does not establish legal ownership, survey boundaries or planning approval.</p>
+  </details>
+</main>
+<footer class="foot">BEDROCK Land uses OpenStreetMap tiles and approximate town centres. It does not draw property boundaries. Listings marked DEMO DATA are sample records and are not real property.</footer>
+<script src="config.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="js/listings-page.js"></script>
+</body>
+</html>

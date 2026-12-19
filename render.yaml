@@ -1,0 +1,60 @@
+# Render Blueprint: deploys the FastAPI API, managed PostgreSQL, and static frontend.
+# After first deployment, set a custom domain if desired and update the CORS/host env vars.
+services:
+  - type: web
+    name: bedrock-api
+    runtime: python
+    plan: starter
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install --no-cache-dir -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips=*
+    healthCheckPath: /health/ready
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: BEDROCK_ENV
+        value: production
+      - key: BEDROCK_JWT_SECRET
+        generateValue: true
+      - key: BEDROCK_DB_URL
+        fromDatabase:
+          name: bedrock-db
+          property: connectionString
+      - key: BEDROCK_DB_ENCRYPTION
+        value: off
+      - key: BEDROCK_CORS_ORIGINS
+        value: https://bedrock-web.onrender.com
+      - key: BEDROCK_ALLOWED_HOSTS
+        value: bedrock-api.onrender.com
+      - key: BEDROCK_FRONTEND_URL
+        value: https://bedrock-web.onrender.com
+
+  - type: web
+    name: bedrock-web
+    runtime: static
+    buildCommand: echo "BEDROCK static frontend - no build step required"
+    staticPublishPath: ./frontend
+    autoDeployTrigger: checksPass
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+
+databases:
+  - name: bedrock-db
+    plan: basic-256mb
+    region: singapore
+    databaseName: bedrock
+    user: bedrock_app

@@ -1,0 +1,33 @@
+/* The Land tab. */
+#landv {
+  display: none;
+  max-width: 1400px;
+  margin: auto;
+  padding: 20px;
+}
+.tag.dm {
+  background: var(--gold);
+  color: #0b2545;
+}
+.tag.us {
+  background: #ffe3c7;
+  color: #0b2545;
+}
+.lg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 800px) {
+  .lg {
+    grid-template-columns: 1fr;
+  }
+}
+.fl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+details.card summary {
+  cursor: pointer;
+}
