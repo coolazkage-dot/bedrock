@@ -1,0 +1,55 @@
+/* Form controls and buttons. */
+select {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  padding: 8px;
+}
+label {
+  display: block;
+  font-size: 13px;
+  margin: 8px 0 2px;
+  color: var(--mut);
+}
+textarea,
+input {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  padding: 8px;
+}
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--sf);
+  border: 1px solid var(--ink);
+  padding: 7px 12px;
+}
+button.p {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #0b2545;
+  font-weight: 600;
+}
+:root:not([data-theme="light"]) button.p {
+  color: #0e171d;
+}
+button.on {
+  background: var(--ink);
+  color: var(--bg);
+}
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 1px;
+}

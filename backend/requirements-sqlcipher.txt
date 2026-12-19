@@ -1,0 +1,3 @@
+# Optional local encrypted SQLite support. Production Render deployment uses managed PostgreSQL.
+-r requirements.txt
+sqlcipher3>=0.6.4

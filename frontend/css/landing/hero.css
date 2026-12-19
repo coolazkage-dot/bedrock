@@ -1,0 +1,88 @@
+/* Headline, call-to-action buttons and the build-phase indicator. */
+.hero {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px clamp(20px, 6vw, 80px) 110px;
+  max-width: 760px;
+}
+.brand {
+  font-size: clamp(48px, 11vw, 104px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+}
+.tag {
+  font-style: italic;
+  font-size: clamp(18px, 3vw, 26px);
+  color: var(--tq);
+  margin: 12px 0 6px;
+}
+.sup {
+  color: var(--mut);
+  max-width: 520px;
+  margin: 0 0 24px;
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.b1 {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+}
+.b2 {
+  border-color: var(--tq);
+  color: var(--tq);
+  font-weight: 700;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+}
+#go {
+  margin-top: 18px;
+  background: rgba(7, 20, 43, 0.82);
+  border: 1px solid var(--teal);
+  padding: 12px 16px;
+  max-width: 520px;
+  font-size: 14px;
+}
+#go a {
+  color: var(--gold);
+}
+.phase {
+  display: flex;
+  gap: 14px;
+  margin-top: 26px;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.phase span {
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+}
+.phase .on {
+  color: var(--gold);
+  border-color: var(--gold);
+}

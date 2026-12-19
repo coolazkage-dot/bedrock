@@ -1,0 +1,121 @@
+/* Styles for the property listings page. */
+:root {
+  --navy: #0b2545;
+  --teal: #0b7f7a;
+  --gold: #f5b82e;
+  --or: #e8751a;
+  --soft: #dce9f7;
+  --ln: #c3d3e2;
+  box-sizing: border-box;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  color: var(--navy);
+  background: #f2f7fb;
+}
+header {
+  background: linear-gradient(110deg, #0b2545, #0e5e6f);
+  color: #fff;
+  padding: 18px 20px;
+  border-bottom: 4px solid var(--gold);
+}
+header b {
+  letter-spacing: 0.14em;
+  font-size: 24px;
+}
+header span {
+  margin-left: 12px;
+}
+.wrap {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 16px;
+  padding: 16px;
+  max-width: 1400px;
+  margin: auto;
+}
+@media (max-width: 850px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+  #map {
+    height: 320px !important;
+    order: -1;
+  }
+}
+.f {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid var(--ln);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+select,
+input {
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  border: 1px solid var(--ln);
+  background: #fff;
+  color: var(--navy);
+}
+button,
+a.b {
+  font: inherit;
+  padding: 10px 14px;
+  border: 1px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button.p {
+  background: var(--gold);
+  border-color: var(--gold);
+  font-weight: 600;
+}
+.c {
+  background: #fff;
+  border: 1px solid var(--ln);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.c.sel {
+  border: 2px solid var(--teal);
+}
+.tag {
+  font-size: 12px;
+  padding: 1px 8px;
+  margin-right: 6px;
+  background: var(--soft);
+}
+.demo {
+  background: var(--gold);
+}
+.ver {
+  background: #cdefe9;
+}
+.unv {
+  background: #ffe3c7;
+}
+#map {
+  height: 620px;
+  background: var(--soft);
+  border: 1px solid var(--ln);
+}
+.note {
+  font-size: 13px;
+  color: #4f6477;
+}
+:focus-visible {
+  outline: 3px solid var(--or);
+}

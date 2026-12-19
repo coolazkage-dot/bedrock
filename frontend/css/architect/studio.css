@@ -1,0 +1,62 @@
+/* Concept tabs, the 3D/2D viewport and the edit log. */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) {
+  .tabs {
+    grid-template-columns: 1fr;
+  }
+}
+.tab {
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--ln);
+  background: var(--sf);
+}
+.tab.on {
+  border: 2px solid var(--ac);
+  background: var(--sf);
+  color: var(--ink);
+}
+.tab b {
+  display: block;
+  font-size: 17px;
+}
+.tab span {
+  font-size: 13px;
+  color: var(--mut);
+}
+#vp {
+  position: relative;
+  height: 460px;
+  background: var(--bg);
+  border: 1px solid var(--ln);
+  touch-action: none;
+}
+#cv {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#plan {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: var(--sf);
+  padding: 10px;
+  display: none;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+#log {
+  font-size: 13px;
+  color: var(--mut);
+  margin-top: 6px;
+}

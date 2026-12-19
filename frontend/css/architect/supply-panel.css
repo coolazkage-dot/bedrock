@@ -1,0 +1,12 @@
+/* Styles for the product recommendations panel inside BEDROCK Architect (index.html). */
+.prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 10px 0; }
+.prod-card { background: var(--sf); border: 1px solid var(--ln); border-top: 3px solid var(--gold); padding: 12px; display: flex; flex-direction: column; gap: 5px; }
+.prod-title { font-weight: 800; color: var(--ink); text-decoration: none; }
+.prod-title:hover { text-decoration: underline; }
+.prod-mut { color: var(--mut); font-size: 12px; }
+.prod-price { font-weight: 800; font-size: 16px; color: var(--ink); }
+.prod-price.unavailable { color: var(--or); font-size: 14px; }
+.prod-warn { font-size: 12px; color: var(--wn); background: rgba(245, 184, 46, 0.14); padding: 3px 6px; }
+.prod-card .row { margin: 4px 0 0; }
+.link-btn { background: transparent; border: 1px solid var(--ln); color: var(--ink); padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-block; }
+.link-btn:hover { border-color: var(--ac); }

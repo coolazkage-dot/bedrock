@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BEDROCK Professionals — Built-environment professional directory</title>
+<meta name="description" content="Find architects, engineers, quantity surveyors, contractors, project managers, agents and other built-environment professionals in Zimbabwe. Verification steps are recorded only by BEDROCK administrators.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/platform.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-wrap">
+    <a class="logo" href="landing.html">BEDROCK<span>PROFESSIONALS</span></a>
+    <nav class="top-links" aria-label="BEDROCK modules">
+      <a href="index.html">Architect</a>
+      <a href="listings.html">Land</a>
+      <a href="supply.html">Supply</a>
+      <a href="estimate.html">Estimate</a>
+      <a href="professionals.html" aria-current="page">Professionals</a>
+      <a href="assistant.html">AI</a>
+    </nav>
+  </div>
+  <div id="account" class="account-links"></div>
+</header>
+<main class="wrap">
+  <h2>BEDROCK Professionals</h2>
+  <p class="mut">Registered accounts for architects, engineers, quantity surveyors, contractors, project managers, agents and other specialists. Details are self-submitted. A verification step appears only after a BEDROCK administrator checks evidence. BEDROCK does not confirm registration numbers, insurance or competence unless a recorded step says exactly what was checked.</p>
+  <div class="actions">
+    <a class="btn ghost small" href="profile.html">Edit my professional profile</a>
+    <a class="btn ghost small" href="signup.html">Create a professional account</a>
+  </div>
+
+  <form id="pro-filters" class="card form-grid" aria-label="Filter professionals">
+    <label class="field" for="pro-q">Search<span><input id="pro-q" type="search" placeholder="Name, business, specialisation"></span></label>
+    <label class="field" for="pro-category">Profession<select id="pro-category"></select></label>
+    <label class="field" for="pro-town">Town / service area<select id="pro-town"></select></label>
+    <label class="field" for="pro-spec">Specialisation<select id="pro-spec"></select></label>
+    <label class="field" for="pro-avail">Availability<select id="pro-avail"></select></label>
+    <label class="check"><input id="pro-verified" type="checkbox"> Verified steps only</label>
+    <div class="actions full"><button class="btn primary" type="submit">Find professionals</button><span id="pro-count" class="mut" aria-live="polite"></span></div>
+  </form>
+
+  <div id="pro-results" class="cards" aria-live="polite"></div>
+  <section id="pro-detail"></section>
+</main>
+<footer class="foot">Only public profiles are listed. Ratings are not shown for professionals in this build; check references and registration directly. For quotation requests, sign in as a customer.</footer>
+<script src="config.js"></script>
+<script type="module" src="js/professionals/professionals-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BEDROCK Estimate — Preliminary construction cost estimation</title>
+<meta name="description" content="BEDROCK Estimate: preliminary construction cost estimates with material quantities, labour, transport, equipment, professional fees, contingency, timeline, budget comparison and economy/standard/premium scenarios. Every line shows its source, date, assumptions and confidence.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/platform.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand-wrap">
+    <a class="logo" href="landing.html">BEDROCK<span>ESTIMATE</span></a>
+    <nav class="top-links" aria-label="BEDROCK modules">
+      <a href="index.html">Architect</a>
+      <a href="listings.html">Land</a>
+      <a href="supply.html">Supply</a>
+      <a href="estimate.html" aria-current="page">Estimate</a>
+      <a href="professionals.html">Professionals</a>
+      <a href="assistant.html">AI</a>
+    </nav>
+  </div>
+  <div id="account" class="account-links"></div>
+</header>
+<main class="wrap">
+  <h2>BEDROCK Estimate</h2>
+  <p class="mut">A preliminary cost estimate from documented quantities and price sources. Change any assumption and recalculate. This is <b>not</b> a certified Bill of Quantities, a quotation or a guarantee. Every total is built from the lines shown below.</p>
+
+  <div class="estimate-grid">
+    <section class="card" aria-label="Estimate inputs">
+      <h3>Project and building</h3>
+      <form id="estimate-form">
+        <div class="form-grid">
+          <label class="field" for="name">Estimate name<input id="name" value="Preliminary estimate" maxlength="140"></label>
+          <label class="field" for="town">Town<select id="town"></select></label>
+          <label class="field" for="floor_area_m2">Floor area (m²)<input id="floor_area_m2" type="number" min="10" max="5000" step="1" value="120" required></label>
+          <label class="field" for="bedrooms">Bedrooms<input id="bedrooms" type="number" min="1" max="12" value="3"></label>
+          <label class="field" for="bathrooms">Bathrooms<input id="bathrooms" type="number" min="1" max="10" value="2"></label>
+          <label class="field" for="quality">Finish quality<select id="quality">
+            <option value="basic">Basic / economy</option><option value="standard" selected>Standard</option><option value="premium">Premium</option>
+          </select></label>
+          <label class="field" for="roof_type">Roof type<select id="roof_type">
+            <option value="gable" selected>Gable</option><option value="hip">Hip</option><option value="mono">Mono-pitch</option><option value="flat">Flat</option>
+          </select></label>
+          <label class="field" for="roof_material">Roof material<select id="roof_material">
+            <option value="metal_sheets" selected>Metal roofing sheets</option><option value="concrete_tiles">Concrete tiles</option><option value="clay_tiles">Clay tiles</option>
+          </select></label>
+          <label class="field" for="walls">Walls<select id="walls"><option value="bricks" selected>Bricks</option><option value="blocks">Concrete blocks</option></select></label>
+          <label class="field" for="garage">Garage<select id="garage"><option value="0">None</option><option value="1">Single</option><option value="2">Double</option></select></label>
+          <label class="field" for="budget">Budget (optional)<input id="budget" type="number" min="0" step="100" placeholder="e.g. 85000"></label>
+          <label class="field" for="budget_currency">Budget currency<select id="budget_currency"><option value="USD">USD</option><option value="ZWG">ZWG</option></select></label>
+          <label class="field" for="target_currency">Show combined total in<select id="target_currency">
+            <option value="">Same currency only (no conversion)</option><option value="USD">USD</option><option value="ZWG">ZWG</option>
+          </select></label>
+        </div>
+        <div class="chips">
+          <label class="check"><input id="pool" type="checkbox"> Swimming pool</label>
+          <label class="check"><input id="solar" type="checkbox"> Solar power</label>
+          <label class="check"><input id="use_supply_prices" type="checkbox" checked> Use matching BEDROCK SUPPLY product prices when available</label>
+        </div>
+
+        <details class="card tight">
+          <summary><strong>Assumptions you can change</strong></summary>
+          <div class="form-grid" style="margin-top:10px">
+            <label class="check"><input id="include_labour" type="checkbox" checked> Include labour</label>
+            <label class="check"><input id="include_transport" type="checkbox" checked> Include transport</label>
+            <label class="check"><input id="include_equipment" type="checkbox" checked> Include equipment / plant</label>
+            <label class="check"><input id="include_professional_fees" type="checkbox" checked> Include professional fees allowance</label>
+            <label class="field" for="contingency_pct">Contingency (%)<input id="contingency_pct" type="number" min="0" max="30" step="0.5" value="10"></label>
+            <label class="field" for="labour_rate_per_m2">Labour rate override (USD/m²)<input id="labour_rate_per_m2" type="number" min="0" max="1000" step="1" placeholder="sample rate by quality"></label>
+            <label class="field" for="transport_pct">Transport (%)<input id="transport_pct" type="number" min="0" max="25" step="0.5" value="3"></label>
+            <label class="field" for="transport_cost">Fixed transport cost (USD)<input id="transport_cost" type="number" min="0" step="1" placeholder="overrides %"></label>
+            <label class="field" for="equipment_pct">Equipment (%)<input id="equipment_pct" type="number" min="0" max="25" step="0.5" value="4"></label>
+            <label class="field" for="professional_fee_pct">Professional fees (%)<input id="professional_fee_pct" type="number" min="0" max="25" step="0.5" value="8"></label>
+            <label class="field" for="waste_pct">Waste override (%)<input id="waste_pct" type="number" min="0" max="30" step="1" placeholder="per material default"></label>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button id="calc-btn" class="btn primary" type="submit">Calculate estimate</button>
+          <button id="compare-btn" class="btn ghost" type="button">Compare economy / standard / premium</button>
+        </div>
+      </form>
+      <div class="actions">
+        <label class="field" for="save-project" style="flex:1 1 180px">Project to save into<select id="save-project"><option value="">Sign in and create a project to save</option></select></label>
+        <button id="save-btn" class="btn ghost" type="button">Save estimate to project</button>
+      </div>
+      <p class="mut small" id="save-status" aria-live="polite"></p>
+      <div class="actions">
+        <a class="btn small ghost" href="assistant.html">Ask BEDROCK about this estimate</a>
+        <a class="btn small ghost" href="index.html">Back to Architect</a>
+      </div>
+    </section>
+
+    <section aria-label="Estimate result">
+      <div id="result"><div class="card"><p class="mut">Fill in the form and press <b>Calculate estimate</b>. The line-item breakdown, sources, assumptions and confidence will appear here.</p></div></div>
+      <div id="scenario-result"></div>
+    </section>
+  </div>
+</main>
+<footer class="foot">BEDROCK estimates use documented assumptions and available product records. Sample benchmark rates are demonstration figures, not verified market prices. A registered quantity surveyor should prepare a Bill of Quantities before contracts.</footer>
+<script src="config.js"></script>
+<script type="module" src="js/estimate/estimate-page.js"></script>
+</body>
+</html>

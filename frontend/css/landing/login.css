@@ -1,0 +1,108 @@
+/* The floating LOG IN button and the login dialog. */
+.mag {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: clamp(0px, 3vw, 28px);
+  padding: 26px;
+  z-index: 5;
+}
+.lg {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  min-width: 110px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.lg span {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.dlg {
+  position: fixed;
+  z-index: 11;
+  left: 50%;
+  top: 50%;
+  width: min(400px, calc(100vw - 24px));
+  transform: translate(-50%, -50%);
+  background: #0b1c36;
+  border: 1px solid var(--teal);
+  padding: 20px;
+  display: none;
+}
+.dlg.on {
+  display: block;
+}
+.dlg h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.dlg label {
+  display: block;
+  margin: 10px 0 4px;
+  font-size: 14px;
+}
+.dlg input {
+  width: 100%;
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: #07142b;
+  color: var(--ink);
+  border: 1px solid var(--mut);
+}
+.dlg .err {
+  color: #ffb38a;
+  font-size: 13px;
+  min-height: 22px;
+  margin-top: 6px;
+}
+.dlg a {
+  color: var(--gold);
+}
+
+/* ---- Sign up (not in the original page) ---- */
+.mag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.su {
+  background: rgba(7, 20, 43, 0.6);
+  min-width: 110px;
+  font-weight: 700;
+}
+/* the sign-up form is taller than the log-in form: let the dialog scroll on short screens */
+.dlg {
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+}
+.dlg select {
+  width: 100%;
+  font: inherit;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: #07142b;
+  color: var(--ink);
+  border: 1px solid var(--mut);
+}
+.dlg .alt {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--mut);
+}
+.dlg .link {
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  min-height: 44px;
+  font-size: inherit;
+  letter-spacing: 0;
+  color: var(--gold);
+  text-decoration: underline;
+}
+.dlg .note {
+  color: var(--mut);
+  font-size: 13px;
+}

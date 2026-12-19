@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Choose a new BEDROCK password</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="assets/bedrock-theme.css"></head><body>
+<header class="bar"><a class="logo" href="landing.html">BEDROCK<i>.</i></a></header>
+<main class="wrap" style="max-width:460px"><h1>Choose a new password</h1>
+<div id="banner" class="banner" role="alert"></div>
+<form id="f" novalidate>
+ <div class="field"><label for="password">New password</label><div class="pw"><input id="password" type="password" autocomplete="new-password" required></div><div class="hint">Use at least 12 characters.</div><div class="err" id="password-err" role="alert"></div></div>
+ <div class="field"><label for="confirm">Confirm new password</label><div class="pw"><input id="confirm" type="password" autocomplete="new-password" required></div><div class="err" id="confirm-err" role="alert"></div></div>
+ <button class="btn primary" id="go" type="submit" style="width:100%">Save new password</button></form>
+<p id="ok" hidden>Your password has been changed and other devices were signed out. <a href="login.html">Sign in</a></p>
+</main>
+<script src="config.js"></script><script src="assets/bedrock-core.js"></script><script src="assets/bedrock-ui.js"></script>
+<script>
+(() => { const { $, err, clearErrors, busy, pwToggle } = UI, f = $("#f"); pwToggle($("#password")); pwToggle($("#confirm"));
+  const tok = new URLSearchParams(location.search).get("token");
+  if (tok) history.replaceState(null, "", location.pathname);
+  if (!tok) { $("#banner").textContent = "This page needs the link from your reset email."; f.hidden = true; }
+  f.addEventListener("submit", async e => { e.preventDefault(); clearErrors(f); const pw = $("#password").value;
+    if (pw.length < 12) return err("password", "Use at least 12 characters."); if (pw !== $("#confirm").value) return err("confirm", "The passwords do not match.");
+    busy($("#go"), true, "Saving…");
+    try { await Bedrock.api("/auth/reset-password", { method: "POST", auth: false, body: { token: tok, new_password: pw } }); f.hidden = true; $("#banner").textContent = ""; $("#ok").hidden = false; }
+    catch (x) { $("#banner").textContent = x.message; busy($("#go"), false); } }); })();
+</script></body></html>

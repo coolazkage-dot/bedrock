@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Local databases and uploaded/generated files
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+backend/storage/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Frontend dependencies/build output (if a build tool is added later)
+node_modules/
+dist/
